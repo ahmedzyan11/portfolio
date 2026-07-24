@@ -32,7 +32,7 @@ export default function Hero() {
           </a>
 
           <a
-            href="/cv/Ahmed_Zyan_CV.pdf"
+            href="/Ahmed_Zyan_CV.pdf"
             className="btn outline"
             download
           >
