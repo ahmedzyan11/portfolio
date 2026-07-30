@@ -22,34 +22,35 @@ import {
 
 import { VscVscode } from "react-icons/vsc";
 
-// كل skill بيكون له level: expert | proficient | familiar
 const frontendSkills = [
-  { name: "HTML5", icon: <FaHtml5 />, level: "expert" },
-  { name: "CSS3", icon: <FaCss3Alt />, level: "expert" },
-  { name: "JavaScript", icon: <FaJs />, level: "expert" },
-  { name: "React.js", icon: <FaReact />, level: "expert" },
-  { name: "Tailwind CSS", icon: <SiTailwindcss />, level: "expert" },
-  { name: "Bootstrap", icon: <FaBootstrap />, level: "proficient" },
-  { name: "TypeScript", icon: <SiTypescript />, level: "proficient" },
-  { name: "Next.js", icon: <SiNextdotjs />, level: "proficient" },
-  { name: "Sass", icon: <SiSass />, level: "proficient" },
-  { name: "Context API", icon: <FaReact />, level: "proficient" },
+  { name: "HTML5", icon: <FaHtml5 />, color: "#E34F26" },
+  { name: "CSS3", icon: <FaCss3Alt />, color: "#1572B6" },
+  { name: "JavaScript", icon: <FaJs />, color: "#F7DF1E" },
+  { name: "TypeScript", icon: <SiTypescript />, color: "#3178C6" },
+  { name: "React.js", icon: <FaReact />, color: "#61DAFB" },
+  { name: "Next.js", icon: <SiNextdotjs />, color: "#FFFFFF" },
+  { name: "Tailwind CSS", icon: <SiTailwindcss />, color: "#38BDF8" },
+  { name: "Bootstrap", icon: <FaBootstrap />, color: "#7952B3" },
+  { name: "Sass", icon: <SiSass />, color: "#CF649A" },
 ];
 
 const tools = [
-  { name: "Git", icon: <FaGitAlt />, level: "proficient" },
-  { name: "GitHub", icon: <FaGithub />, level: "proficient" },
-  { name: "VS Code", icon: <VscVscode />, level: "expert" },
-  { name: "npm", icon: <FaNpm />, level: "proficient" },
-  { name: "Vercel", icon: <SiVercel />, level: "proficient" },
-  { name: "Netlify", icon: <SiNetlify />, level: "familiar" },
+  { name: "Git", icon: <FaGitAlt />, color: "#F05032" },
+  { name: "GitHub", icon: <FaGithub />, color: "#FFFFFF" },
+  { name: "VS Code", icon: <VscVscode />, color: "#0098FF" },
+  { name: "npm", icon: <FaNpm />, color: "#CB3837" },
+  { name: "Vercel", icon: <SiVercel />, color: "#FFFFFF" },
+  { name: "Netlify", icon: <SiNetlify />, color: "#00C7B7" },
 ];
 
-const levelLabels = {
-  expert: "Expert",
-  proficient: "Proficient",
-  familiar: "Familiar",
-};
+function SkillTile({ item }) {
+  return (
+    <div className="skill-tile" style={{ "--brand": item.color }}>
+      <span className="tile-icon">{item.icon}</span>
+      <span className="tile-name">{item.name}</span>
+    </div>
+  );
+}
 
 export default function Skills() {
   return (
@@ -57,62 +58,36 @@ export default function Skills() {
       <div className="container">
         <span className="section-title">My Skills</span>
         <h2>Technologies I Work With</h2>
+        <p className="skills-desc">
+          The tools and technologies I use every day to build fast, clean and
+          responsive web interfaces.
+        </p>
 
-        {/* Legend */}
-        <div className="skills-legend">
-          <div className="legend-item">
-            <span className="legend-dot expert"></span>
-            <span>Expert</span>
-          </div>
-          <div className="legend-item">
-            <span className="legend-dot proficient"></span>
-            <span>Proficient</span>
-          </div>
-          <div className="legend-item">
-            <span className="legend-dot familiar"></span>
-            <span>Familiar</span>
-          </div>
-        </div>
-
-        <div className="skills-grid">
-          <div className="skills-box">
-            <div className="box-header">
+        <div className="skills-groups">
+          <div className="skills-group">
+            <div className="group-head">
               <h3>Frontend Development</h3>
-              <span className="box-subtitle">Core Technologies & Frameworks</span>
+              <span className="group-line" />
+              <span className="group-count">{frontendSkills.length}</span>
             </div>
 
-            <div className="skills-list">
-              {frontendSkills.map((skill, index) => (
-                <div className="skill" key={index}>
-                  <div className="skill-info">
-                    <span className="icon">{skill.icon}</span>
-                    <span className="skill-name">{skill.name}</span>
-                  </div>
-                  <span className={`level-badge level-${skill.level}`}>
-                    {levelLabels[skill.level]}
-                  </span>
-                </div>
+            <div className="skill-tiles">
+              {frontendSkills.map((skill) => (
+                <SkillTile item={skill} key={skill.name} />
               ))}
             </div>
           </div>
 
-          <div className="skills-box tools-box">
-            <div className="box-header">
-              <h3>Tools & Platforms</h3>
-              <span className="box-subtitle">Development Workflow</span>
+          <div className="skills-group">
+            <div className="group-head">
+              <h3>Tools &amp; Platforms</h3>
+              <span className="group-line" />
+              <span className="group-count">{tools.length}</span>
             </div>
 
-            <div className="tools-grid">
-              {tools.map((tool, index) => (
-                <div className="tool-card" key={index}>
-                  <div className="tool-icon-wrapper">
-                    {tool.icon}
-                  </div>
-                  <span className="tool-name">{tool.name}</span>
-                  <span className={`tool-level level-${tool.level}`}>
-                    {levelLabels[tool.level]}
-                  </span>
-                </div>
+            <div className="skill-tiles">
+              {tools.map((tool) => (
+                <SkillTile item={tool} key={tool.name} />
               ))}
             </div>
           </div>
